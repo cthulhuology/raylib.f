@@ -1,11 +1,11 @@
 \ Requires ffi.f (full SysV struct ABI) loaded first.
-include /home/dave/forth/ffi/ffi.f
+include ../../ffi.f/ffi.f
 
 PACKAGE raylib
 LIBRARY libraylib.so
 PRIVATE
 
-include /home/dave/forth/raylib.f/linux/raylib_structs.f
+include raylib_structs.f
 
 \ Callbacks to hook some internal Module
 
