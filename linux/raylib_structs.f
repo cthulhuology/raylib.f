@@ -4,7 +4,7 @@
 \ buffers named music, font, mesh, model, image, texture, ray, ...
 \ Short vector fields are Vector2.x etc. so they do not hide x/y/z/w.
 
-include /home/dave/forth/raylib.f/linux/cstruct.f
+need cthulhuology/raylib.f/linux/cstruct.f
 
 struct /Color
 	c_char			Color.r

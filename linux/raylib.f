@@ -1,11 +1,15 @@
 \ Requires ffi.f (full SysV struct ABI) loaded first.
-include ../../ffi.f/ffi.f
+\ Bootstrap the package manager (need) if we're being built standalone.
+[defined] need 0= [if]
+   $HOME zcount pad zplace  s" /forth/curl.f/pkg.f" pad zappend  pad zcount included
+[then]
+need cthulhuology/ffi.f/ffi.f
 
 PACKAGE raylib
 LIBRARY libraylib.so
 PRIVATE
 
-include raylib_structs.f
+need cthulhuology/raylib.f/linux/raylib_structs.f
 
 \ Callbacks to hook some internal Module
 
@@ -826,7 +830,7 @@ PUBLIC
 : :Camera.fovy ( F: f -- ) sf, ;		: Camera.fovy	  ( a -- a' ) |sf| 9 * + ;
 : :Camera.proj ( i -- ) , ;			: Camera.proj     ( a -- a' ) |sf| 10 * + ;
 
-include /home/dave/forth/raylib.f/linux/raylib_enums.f
+need cthulhuology/raylib.f/linux/raylib_enums.f
 
 : Color: ( abgr -- ) create l, does> l@ ; immediate
 
