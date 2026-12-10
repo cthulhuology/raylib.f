@@ -17,4 +17,22 @@ Some gotachs...
 
 - I've run into some issues with the SwiftForth 4.0.x FFI with some functions, still working through the assembler.
 
+Dependencies / includes
+------------------------
+
+`linux/raylib.f` no longer uses hard-coded absolute include paths. It resolves
+its dependencies (`ffi.f`, and its own `raylib_structs.f` / `raylib_enums.f` /
+`cstruct.f`) through the `need` package manager defined in
+[`curl.f`](https://github.com/cthulhuology/curl.f)'s `pkg.f`:
+
+```forth
+need cthulhuology/ffi.f/ffi.f
+```
+
+`need` prefers a local checkout at `~/forth/<repo>`, otherwise fetches from
+github into a `~/.forth-pkg/` cache. If raylib.f is loaded directly (rather than
+via another project that already bootstrapped `need`), it bootstraps the package
+manager from `~/forth/curl.f/pkg.f` itself — so `~/forth/curl.f` needs to be
+checked out. See curl.f's README for details.
+
 Dave Goehrig
